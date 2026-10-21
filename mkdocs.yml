@@ -78,6 +78,7 @@ nav:
     - Alerts & Notifications: web-app/alerts.md
     - AI Chat: web-app/chat.md
     - Account & Sharing: web-app/account.md
+    - Benchling: web-app/benchling.md
     - MCP Server: web-app/mcp.md
   - Development:
     - Installation: development/installation.md
