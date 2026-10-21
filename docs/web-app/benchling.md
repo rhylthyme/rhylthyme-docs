@@ -102,4 +102,5 @@ connected to one tenant at a time.
 | "The Benchling sign-in took too long or was started in another browser" | More than 10 minutes passed, or the sign-in finished in a different browser from the one that started it | Start again from **Edit profile**, in the same browser |
 | "Benchling sign-in was cancelled" | You declined on Benchling's page | Start again and approve |
 | "Benchling rejected the credentials" | Wrong subdomain, or the API token was revoked or expired | Create a new token and connect again |
-| "You haven't connected … yet, or your Benchling sign-in has expired" | No connection for that tenant, or 30 days passed without an import | Connect again |
+| "Your Benchling sign-in … has expired" in **Edit profile** | 30 days passed without an import, or your admin uninstalled the app | Click **Sign in with Benchling** again |
+| "You haven't connected … yet, or your Benchling sign-in has expired" | No connection for that tenant, or the sign-in expired | Connect again |
