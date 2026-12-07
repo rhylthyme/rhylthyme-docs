@@ -9,11 +9,29 @@ There are two ways to connect:
 | | Sign in with Benchling | Personal API token |
 |---|---|---|
 | What you do | Click a button and approve in Benchling | Create a token in Benchling and paste it |
-| Needs | Your Benchling admin installed the Rhylthyme app | Nothing beyond your Benchling account |
+| Needs | Your Benchling admin installed the Rhylthyme app | API access on your Benchling account |
 | Rhylthyme can read | What you can read in Benchling | What you can read in Benchling |
 | Lasts | Renews itself while you import at least every 30 days | Until the token expires or you revoke it |
 
-Both need a Rhylthyme account. The **Benchling (optional)** section is in
+Both need a Rhylthyme account, and both need an **enterprise** Benchling
+tenant: Benchling makes API access and Benchling Apps available to enterprise
+tenants only.
+
+!!! warning "Where this stands"
+    - **Personal API token:** available, but not yet confirmed on a live
+      tenant. If Benchling refuses your token, please tell us.
+    - **Sign in with Benchling:** not available yet. The Rhylthyme app isn't
+      registered with Benchling, which takes an enterprise tenant, so the
+      button stays hidden for now. The section below describes how it will
+      work.
+    - **A saved Benchling response** converts offline with the
+      [`rhylthyme-import` command](https://github.com/rhylthyme/rhylthyme-importers/blob/main/docs/benchling.md#offline--cli-mode),
+      with no Benchling account at all.
+
+    Have an enterprise Benchling account? We'd like to hear from you:
+    [support@rhylthyme.com](mailto:support@rhylthyme.com?subject=Benchling%20enterprise%20account).
+
+The rest of this page covers both. The **Benchling (optional)** section is in
 **Edit profile**: click the pen button next to your name in the sidebar
 header.
 
@@ -30,8 +48,8 @@ Rhylthyme then acts on your behalf: it can read only what your Benchling
 account can read, and Benchling's audit log records the Rhylthyme app next to
 your name.
 
-The button only appears where the server is set up for it (lab.rhylthyme.com
-and www.rhylthyme.com). If it isn't there, use an API token.
+The button appears only where the server is set up for it, which is nowhere
+yet (see *Where this stands* above). Until then, use an API token.
 
 !!! note "For Benchling admins"
     Sign in with Benchling uses a Benchling App. A tenant admin installs it
@@ -97,10 +115,18 @@ connected to one tenant at a time.
 
 | What you see | Why | What to do |
 |---|---|---|
-| No **Sign in with Benchling** button | The server isn't set up for sign-in on this site | Use lab.rhylthyme.com, or an API token |
+| No **Sign in with Benchling** button | Sign-in isn't available yet | Use an API token |
 | "Benchling sign-in failed. Check that your admin installed the Rhylthyme app" | The app isn't installed on your tenant, or the tenant name is wrong | Ask your admin to install it, check the subdomain, or use an API token |
 | "The Benchling sign-in took too long or was started in another browser" | More than 10 minutes passed, or the sign-in finished in a different browser from the one that started it | Start again from **Edit profile**, in the same browser |
 | "Benchling sign-in was cancelled" | You declined on Benchling's page | Start again and approve |
 | "Benchling rejected the credentials" | Wrong subdomain, or the API token was revoked or expired | Create a new token and connect again |
 | "Your Benchling sign-in … has expired" in **Edit profile** | 30 days passed without an import, or your admin uninstalled the app | Click **Sign in with Benchling** again |
 | "You haven't connected … yet, or your Benchling sign-in has expired" | No connection for that tenant, or the sign-in expired | Connect again |
+
+## How a protocol becomes a timeline
+
+Steps, durations, instruments and tracks are mapped as described in the
+[Benchling field mapping](https://github.com/rhylthyme/rhylthyme-importers/blob/main/docs/benchling-field-mapping.md)
+reference, and the importer's own
+[documentation](https://github.com/rhylthyme/rhylthyme-importers/blob/main/docs/benchling.md)
+covers the command line and offline use.

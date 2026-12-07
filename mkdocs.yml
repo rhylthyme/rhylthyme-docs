@@ -78,7 +78,6 @@ nav:
     - Alerts & Notifications: web-app/alerts.md
     - AI Chat: web-app/chat.md
     - Account & Sharing: web-app/account.md
-    - Benchling: web-app/benchling.md
     - MCP Server: web-app/mcp.md
   - Development:
     - Installation: development/installation.md
@@ -100,6 +99,7 @@ nav:
       - Opentrons (user reference): development/opentrons.md
       - Opentrons (architecture): development/opentrons-architecture.md
       - Ontime run of show: development/ontime.md
+      - Benchling: web-app/benchling.md
     - Contributing: development/contributing.md
   - Legal:
     - Privacy Policy: privacy.md
