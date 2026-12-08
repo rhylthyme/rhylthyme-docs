@@ -99,6 +99,7 @@ nav:
       - Opentrons (user reference): development/opentrons.md
       - Opentrons (architecture): development/opentrons-architecture.md
       - Ontime run of show: development/ontime.md
+      - Benchling: web-app/benchling.md
     - Contributing: development/contributing.md
   - Legal:
     - Privacy Policy: privacy.md
