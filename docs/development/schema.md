@@ -2,10 +2,49 @@
 
 Programs are defined in JSON and describe workflows with tracks, steps, timing dependencies, and optional resource requirements.
 
+## Validate a program
+
+The program schema is a [JSON Schema](https://json-schema.org/) (draft-07),
+published at a URL for each version:
+
+| Version | URL |
+|---------|-----|
+| 0.3.0-alpha (current) | <https://www.rhylthyme.com/static/schema/program_schema_0.3.0-alpha.json> |
+| 0.2.0-alpha | <https://www.rhylthyme.com/static/schema/program_schema_0.2.0-alpha.json> |
+
+A program file says which schema it follows with a top-level `$schema` key
+set to one of these URLs. Programs downloaded from rhylthyme.com start with it:
+
+```json
+{
+  "$schema": "https://www.rhylthyme.com/static/schema/program_schema_0.3.0-alpha.json",
+  "schemaVersion": "0.1.0",
+  "programId": "comprehensive_manual_demo_v2",
+  ...
+}
+```
+
+To check a file:
+
+- **Command line.** `pip install rhylthyme`, then `rhylthyme validate program.json`.
+  It checks the schema and the rules a schema can't express, such as
+  dependencies on missing steps and tasks with no resource constraint. It uses
+  the schema version the `$schema` link names; without a link, `schemaVersion`
+  picks it (0.3.x: 0.3.0-alpha, anything else: 0.2.0-alpha). `-v` prints
+  which schema it used.
+- **In your editor.** VS Code and JetBrains IDEs read `$schema` and complete
+  and check the file as you type.
+- **Any JSON Schema validator** can fetch the schema from the URL. That checks
+  the structure only, not the extra rules.
+- **From an AI assistant.** The `validate_program` tool on the
+  [MCP server](../web-app/mcp.md) runs both checks.
+
 ## Root Schema
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
+| `$schema` | string | No | URL of the schema the file follows (see [Validate a program](#validate-a-program)) |
+| `schemaVersion` | string | No | Schema version the program was written for, such as `0.3.0-alpha` |
 | `programId` | string | Yes | Unique identifier for the program |
 | `name` | string | Yes | Human-readable name |
 | `description` | string | No | Description of the program |
