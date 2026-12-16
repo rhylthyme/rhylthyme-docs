@@ -48,6 +48,8 @@ const RENDER = {
   title: false,
   subtitle: false,
   brand: false,
+  // On by default up to 2.0.0-beta.8, opt-in since.
+  legend: true,
   background: 'none',
   width: 760,
   // The SVG scales down to the content column; keep its labels legible.
@@ -70,7 +72,12 @@ const NEUTRAL = {
 // Colours drawn on a bar or used as an effect, which stay as they are.
 const FIXED = new Set(['#ffffff', '#000000', '#dc2626', '#2563eb', '#16a34a']);
 
+// node_modules (the version package.json pins), or $RHYLTHYME_TIMELINE, a
+// rhylthyme-timeline checkout, to preview a renderer change locally. Files
+// written from a checkout fail tests/example-timelines.test.js until the
+// pin moves to a release that has the change.
 function loadTimeline() {
+  if (process.env.RHYLTHYME_TIMELINE) return require(path.resolve(process.env.RHYLTHYME_TIMELINE, 'src', 'index.js'));
   return require(require.resolve('@rhylthyme/timeline', { paths: [ROOT] }));
 }
 
