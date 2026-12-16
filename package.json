@@ -19,7 +19,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/theme-one-dark": "6.1.3",
     "@lezer/json": "1.0.3",
-    "@rhylthyme/timeline": "2.0.0-beta.7",
+    "@rhylthyme/timeline": "2.0.0-beta.10",
     "codemirror": "6.0.2",
     "esbuild": "0.28.2",
     "playwright": "1.64.0",

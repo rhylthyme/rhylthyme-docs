@@ -21,8 +21,8 @@ app in one HTML file: a recipe book that validates and explains, a schedule
 planned back from midnight, the player, and a tower scene driven only by
 the step events. View its source.
 
-The examples load the package from jsDelivr, pinned to `2.0.0-beta.7`.
-In a bundled app, `npm install @rhylthyme/timeline@2.0.0-beta.7` instead.
+The examples load the package from jsDelivr, pinned to `2.0.0-beta.10`.
+In a bundled app, `npm install @rhylthyme/timeline@2.0.0-beta.10` instead.
 Each HTML snippet runs as-is when saved to an empty `.html` file and opened
 in a browser.
 
@@ -34,8 +34,8 @@ Two script tags (the engine first, then the element) and one tag:
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.7/src/index.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.7/src/element.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.10/src/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.10/src/element.js"></script>
 
 <rhylthyme-timeline
   src="https://raw.githubusercontent.com/rhylthyme/rhylthyme/main/examples/recipe/birthday-party.json"
@@ -136,7 +136,7 @@ same SVG the CLI's `rhylthyme render` writes:
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.7/src/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.10/src/index.js"></script>
 
 <div id="chart"></div>
 
@@ -150,7 +150,7 @@ same SVG the CLI's `rhylthyme render` writes:
 ```
 
 In Node, `renderTimelineSvg(program, options)` returns the SVG as a string
-(`npm install @rhylthyme/timeline@2.0.0-beta.7`):
+(`npm install @rhylthyme/timeline@2.0.0-beta.10`):
 
 <!-- snippet: static-chart-node -->
 ```js
@@ -178,7 +178,7 @@ end seconds per step, for drawing your own UI or scheduling notifications:
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.7/src/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.10/src/index.js"></script>
 
 <pre id="out"></pre>
 
@@ -308,7 +308,7 @@ that sets `window.RhylthymeSchedule`:
 ```html
 <!doctype html>
 <meta charset="utf-8">
-<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.7/browser/schedule.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@rhylthyme/timeline@2.0.0-beta.10/browser/schedule.js"></script>
 
 <pre id="out"></pre>
 
