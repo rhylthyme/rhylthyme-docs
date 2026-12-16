@@ -92,6 +92,26 @@ zensical serve
 npm test                    # see tests/README.md, "Live examples"
 ```
 
+## Example timelines
+
+Each example on `docs/getting-started/examples.md` shows its planned timeline
+as an inline SVG that follows the light/dark toggle. The SVGs are generated,
+not drawn by hand: `tools/gen-example-timelines.js` renders the programs in
+`includes/example-timelines/programs/` with `@rhylthyme/timeline` and writes
+`includes/example-timelines/<example>.html`, which the page pulls in with a
+`--8<--` snippet line.
+
+```bash
+node tools/gen-example-timelines.js          # regenerate after a renderer upgrade
+node tools/gen-example-timelines.js --sync   # first re-copy the programs from ../rhylthyme-examples
+```
+
+To add an example, add its program name to `EXAMPLES` in the tool, run it with
+`--sync`, and put its snippet line on the page.
+`tests/example-timelines.test.js` fails when a file is stale or missing from
+the page. Theme colours are the `--rt-*` variables in
+`docs/stylesheets/extra.css`.
+
 ## Structure
 
 ```

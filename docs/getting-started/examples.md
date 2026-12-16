@@ -10,6 +10,8 @@ A kitchen program coordinating scrambled eggs, bacon, and toast in parallel.
 
 **[Open in web app](https://www.rhylthyme.com/api/example/breakfast_schedule)**
 
+--8<-- "includes/example-timelines/breakfast_schedule.html"
+
 - **Environment**: Kitchen
 - **Concepts demonstrated**: Parallel tracks, variable durations, delayed starts (`programStartOffset`), resource constraints
 - 3 tracks, resource constraints on stove burners and prep stations
@@ -20,6 +22,8 @@ An event program modeling the flow of an awards ceremony.
 
 **[Open in web app](https://www.rhylthyme.com/api/example/academy_awards)**
 
+--8<-- "includes/example-timelines/academy_awards_ceremony.html"
+
 - **Environment**: Event
 - **Concepts demonstrated**: Sequential ceremony segments, manual triggers, indefinite durations
 
@@ -29,23 +33,29 @@ A laboratory protocol with preparation, analysis, and cleanup phases.
 
 **[Open in web app](https://www.rhylthyme.com/api/example/lab_experiment)**
 
+--8<-- "includes/example-timelines/lab_experiment.html"
+
 - **Environment**: Laboratory
 - **Concepts demonstrated**: Variable durations for analysis steps, sequential dependencies
 
-### Airport Gate Turnaround
+### Airport Runway Schedule
 
-An airport operations program coordinating aircraft unloading, servicing, and boarding.
+A morning of landings and takeoffs for three flights at an airport with two runways.
 
 **[Open in web app](https://www.rhylthyme.com/api/example/airport_turnaround)**
 
+--8<-- "includes/example-timelines/airport_program_example.html"
+
 - **Environment**: Airport
-- **Concepts demonstrated**: Parallel service tracks, tight resource constraints, buffered triggers
+- **Concepts demonstrated**: One track per flight, runways and the taxiway as shared resources, delayed starts, buffered triggers
 
 ### Bakery Production Run
 
 A bakery program managing multiple dough batches through mixing, proofing, and baking.
 
 **[Open in web app](https://www.rhylthyme.com/api/example/bakery_production)**
+
+--8<-- "includes/example-timelines/bakery_program_example.html"
 
 - **Environment**: Bakery
 - **Concepts demonstrated**: Resource constraints on ovens and mixers, buffers between steps
@@ -57,6 +67,8 @@ starts cooling as it comes out (`instances: "each"`), boxing waits for all
 three (`instances: "all"`), and `maxInFlight: 2` holds the third bake until a
 rack slot is free.
 
+--8<-- "includes/example-timelines/cookies_three_trays.html"
+
 - **File**: `rhylthyme-examples/programs/cookies_three_trays.json`
 - **Environment**: Kitchen
 - **Concepts demonstrated**: Per-instance chains, an explicit barrier, an
@@ -66,6 +78,8 @@ rack slot is free.
 
 Twelve samples aliquoted into a centrifuge rotor that holds six, spun and
 unloaded per sample, then pooled into two parallel thermocycler runs.
+
+--8<-- "includes/example-timelines/pcr_twelve_samples.html"
 
 - **File**: `rhylthyme-examples/programs/pcr_twelve_samples.json`
 - **Environment**: Laboratory
@@ -77,6 +91,8 @@ unloaded per sample, then pooled into two parallel thermocycler runs.
 Four aircraft land five minutes apart, taxi in and dock per aircraft; the
 apron holds two, so the third landing waits for the first aircraft to clear
 the gate. Baggage handling waits for every arrival.
+
+--8<-- "includes/example-timelines/airport_landings_taxi_gate.html"
 
 - **File**: `rhylthyme-examples/programs/airport_landings_taxi_gate.json`
 - **Environment**: Logistics

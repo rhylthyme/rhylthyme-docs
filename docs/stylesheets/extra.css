@@ -577,6 +577,68 @@
 }
 
 /* ---------------------------------------------------------------------
+   Example timelines (includes/example-timelines/, written by
+   tools/gen-example-timelines.js): inline SVGs whose neutral colours read
+   these variables, so they follow the light/dark toggle. Track colours stay.
+   --------------------------------------------------------------------- */
+
+.md-typeset .rt-example {
+  --rt-ink: #111827;
+  --rt-ink-soft: #374151;
+  --rt-arrow: #4b5563;
+  --rt-muted: #6b7280;
+  --rt-faint: #9ca3af;
+  --rt-line: #d1d5db;
+  --rt-grid: #e5e7eb;
+  --rt-row: #f9fafb;
+  display: block;
+  width: 100%;
+  margin: 1em 0 1.5em;
+  padding: 0.6rem 0.6rem 0.4rem;
+  border: 1px solid var(--rh-border);
+  border-radius: var(--rh-radius);
+  background-color: var(--md-default-bg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .rt-example {
+  --rt-ink: var(--md-default-fg-color);
+  --rt-ink-soft: var(--md-default-fg-color--light);
+  --rt-arrow: #94a39a;
+  --rt-muted: var(--md-default-fg-color--light);
+  --rt-faint: var(--md-default-fg-color--lighter);
+  --rt-line: #3a463f;
+  --rt-grid: #26302b;
+  --rt-row: var(--rh-surface);
+}
+
+.md-typeset .rt-example svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+
+/* On a phone the SVG keeps a legible size and the figure scrolls sideways. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .rt-example {
+    overflow-x: auto;
+  }
+
+  .md-typeset .rt-example svg {
+    min-width: 560px;
+  }
+}
+
+.md-typeset .rt-example figcaption {
+  max-width: none;
+  margin: 0.4rem 0 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.72rem;
+  font-style: normal;
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------------
    Grid cards
    --------------------------------------------------------------------- */
 
