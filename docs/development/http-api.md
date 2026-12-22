@@ -52,7 +52,14 @@ Every JSON error has one shape:
 {"error": "Program not found"}
 ```
 
-A few errors add a field. `reason` is a machine-readable cause. `errors` lists schema failures when a run record doesn't validate: up to 20 entries, each `<json path>: <message>`, sorted by path. Errors raised by the web framework itself come back as HTML pages, not JSON: `405` (wrong method), `413` (a body over 16 MiB), `415` (a body that isn't `application/json`), a `400` for malformed JSON, and an unexpected `500`.
+A few errors add a field. `reason` is a machine-readable cause. `errors` lists schema failures when a run record doesn't validate: up to 20 entries, each `<json path>: <message>`, sorted by path.
+
+Some errors are raised before a handler runs, and they are not JSON:
+
+- `405` for the wrong method.
+- `413` for a body over the platform limit, about 4.5 MB. A run record over 2,000,000 bytes gets a JSON `413` instead.
+- `415` for a body that isn't `application/json`, and `400` for malformed JSON, on `POST /api/environments/validate`.
+- An unexpected `500`.
 
 ## Retries and idempotency
 
