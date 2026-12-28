@@ -64,11 +64,16 @@ shows the stored account and expiry; `logout` deletes the stored session.
 
 ## `rhylthyme validate`
 
-Validates program files against the schema.
+Validates one or more program files (JSON or YAML) against the schema, then
+runs the semantic checks. See [`validate`](cli.md#validate) for examples.
 
 **Options:**
-- `--schema PATH`: Path to schema file (default: built-in schema)
-- `--verbose, -v`: Show detailed validation information
+- `--schema PATH`: Path to schema file (default: the built-in schema the program names in `$schema`, else the one its `schemaVersion` selects)
+- `-e, --environment TEXT`: Environment file to validate resource constraints against
+- `-v, --verbose`: Show detailed validation information
+- `-j, --json`: Print a machine-readable JSON result, for CI or scripting
+- `-s, --strict`: Require every task used in steps or buffers to be defined in `resourceConstraints`
+- `--workcell FILE`: Check instrument steps against a lab's tools (galago or LabMCP: tool names, types, commands, params and limits). Without it, commands are checked against each step's `toolType`
 
 ## `rhylthyme run`
 
@@ -80,6 +85,54 @@ Runs programs with interactive terminal UI.
 - `--time-scale FLOAT`: Time scale factor (default: 1.0)
 - `--validate / --no-validate`: Validate before running (default: True)
 - `--auto-start`: Automatically start without manual trigger
+
+## `rhylthyme runs`
+
+Inspects recorded runs. Every `rhylthyme run` writes a record of planned and
+actual timings to `~/.rhylthyme/runs/<programId>/<runId>.json`. See
+[`runs`](cli.md#runs) and [`runs evaluate`](cli.md#runs-evaluate) for the
+output and the full flag lists.
+
+| Subcommand | What it does |
+|---|---|
+| `runs list [PROGRAM]` | Lists recorded runs, newest first, for a programId or program file |
+| `runs show RUN` | Planned and actual timing per step for a runId or record path; `--svg PATH` also draws the comparison |
+| `runs report [PROGRAM]` | Per-step duration statistics and a predictability verdict; `--all` covers every program with runs |
+| `runs evaluate [PROGRAM]` | Holds out the latest runs, predicts them from the rest, and compares the forecast with the planned durations |
+
+**Options:**
+- `--runs-dir PATH`: Directory holding run records (default: `$RHYLTHYME_RUNS_DIR` or `~/.rhylthyme/runs`); accepted by every subcommand
+- `--json` (`list`, `show`) or `--format table|md|json` (`report`, `evaluate`): Output format
+
+## `rhylthyme calibrate`
+
+Proposes durations for a program from its recorded runs, with the evidence:
+the observed median as `defaultSeconds` and P10/P90 as the range, for every
+non-fixed step with enough measurements. It reads and prints; it writes only
+the steps `--accept` names, and only to `--write` or `--in-place`. See
+[`calibrate`](cli.md#calibrate) for the proposal table and the full flag list.
+
+**Options:**
+- `--runs-dir PATH`: Directory holding run records (default: `$RHYLTHYME_RUNS_DIR` or `~/.rhylthyme/runs`)
+- `--runs INTEGER`, `--since YYYY-MM-DD`: Use only the newest N runs, or runs started on or after a date
+- `--min-runs INTEGER`: Measurements a step needs before it gets a proposal (default: 5)
+- `--format table|md|json`, `--out PATH`: Output format and destination
+- `--accept TEXT`: Step ids to accept (comma-separated, repeatable) or `all`
+- `--write PATH` / `--in-place`: Where to write the calibrated program (both require `--accept`)
+
+## `rhylthyme bridge`
+
+Runs a program on a workcell and shows it live on your rhylthyme.com Bridges
+page. Without a program file it waits for runs started from that page. Needs
+`rhylthyme login` and the workcell's drivers (`pip install "rhylthyme[galago]"`
+and/or `"rhylthyme[labmcp]"`). See [`bridge`](cli.md#bridge) for the details.
+
+**Options:**
+- `--workcell FILE`: Workcell file mapping the program's instrument tools to galago-tools or LabMCP servers (required)
+- `--live`: Run on real hardware (asks first); `--confirm-live` answers the question in advance
+- `--allow-live`: While waiting for the web, also accept live runs (each still needs `live` typed in the browser)
+- `--time-scale FLOAT`: Time scale factor (default: 1.0)
+- `--no-record`: Do not write a run record when the run ends
 
 ## `rhylthyme analyze`
 
@@ -133,6 +186,25 @@ disagrees with the source. It needs `rhylthyme login`, spends one model call
 (capped per day), and changes nothing: the findings are yours to apply. On
 rhylthyme.com the same review runs automatically after every import when you
 are signed in.
+
+## `rhylthyme search`
+
+Searches a recipe or protocol source and prints each hit with its URL, which
+[`rhylthyme import`](#rhylthyme-import) accepts.
+
+```bash
+rhylthyme search "pad thai"                   # TheMealDB
+rhylthyme search "pad thai" -i spoonacular
+```
+
+**Options:**
+- `-i, --importer TEXT`: Which catalogue to search (default: `themealdb`)
+- `--json`: Print the hits as JSON
+
+## `rhylthyme importers`
+
+Lists the installed importers, each with a one-line description and the
+sites or inputs it accepts. Takes no options.
 
 ## `rhylthyme render`
 
