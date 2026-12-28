@@ -11,7 +11,7 @@ rhylthyme [OPTIONS] COMMAND [ARGS]...
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--environments-dir PATH` | Directory containing environment catalogs | Current directory |
-| `--verbose` | Enable verbose output | False |
+| `--version` | Show the version and exit | - |
 | `--help` | Show help message | - |
 
 ---
